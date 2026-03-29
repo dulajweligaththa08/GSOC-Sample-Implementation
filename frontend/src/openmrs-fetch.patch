@@ -1,0 +1,22 @@
+--- a/packages/framework/esm-api/src/openmrs-fetch.ts
++++ b/packages/framework/esm-api/src/openmrs-fetch.ts
+@@ -1,6 +1,7 @@
+ import { navigate } from '../navigation';
++import { handleFakeRedirect } from '../../../../frontend/src/fakeRedirect';
+ 
+ // ... existing imports ...
+ 
+@@ -198,6 +199,10 @@ export async function openmrsFetch<T>(
+   }
+ 
++  // Handle "fake redirect" responses from the authentication module.
++  // The module returns HTTP 200 + { redirectUrl } instead of a real 302
++  // so the SPA can intercept and navigate without a full page reload.
++  response = await handleFakeRedirect(response);
++  if ((await response.clone().json().catch(() => ({}))).redirecting) {
++    return { data: null as unknown as T, ok: false, status: 200 } as any;
++  }
++
+   if (!response.ok) {
+     // ... existing error handling ...
+   }

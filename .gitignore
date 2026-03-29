@@ -1,0 +1,12 @@
+# Maven binary (downloaded locally)
+apache-maven-3.9.6/
+maven.zip
+
+# Build output
+backend/target/
+frontend/dist/
+frontend/node_modules/
+
+# Misc
+*.class
+*.log

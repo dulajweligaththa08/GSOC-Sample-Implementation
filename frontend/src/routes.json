@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.openmrs.org/routes.schema.json",
+  "backendDependencies": {
+    "authentication": "^2.0.0"
+  },
+  "pages": [
+    {
+      "component": "AuthChallengePage",
+      "route": "login",
+      "online": true,
+      "offline": false
+    }
+  ],
+  "extensions": []
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Registers AuthenticationFilter for all REST API calls.
+  Merge this snippet into the module's existing web.xml / moduleApplicationContext.xml.
+-->
+<web-app xmlns="http://java.sun.com/xml/ns/javaee" version="3.0">
+
+  <filter>
+    <filter-name>authenticationFilter</filter-name>
+    <filter-class>org.openmrs.module.authentication.filter.AuthenticationFilter</filter-class>
+  </filter>
+
+  <filter-mapping>
+    <filter-name>authenticationFilter</filter-name>
+    <!-- Intercept all REST calls; static assets are excluded inside the filter. -->
+    <url-pattern>/ws/rest/*</url-pattern>
+  </filter-mapping>
+
+</web-app>
